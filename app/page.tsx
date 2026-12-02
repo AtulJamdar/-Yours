@@ -4,6 +4,8 @@ import Hero from "@/components/Hero";
 import CategoryGrid from "@/components/CategoryGrid";
 import MakeItYours from "@/components/MakeItYours";
 import HowCustomizationWorks from "@/components/HowCustomizationWorks";
+import ForBusinesses from "@/components/ForBusinesses";
+import FinalCTA from "@/components/FinalCTA";
 
 export default function Home() {
   return (
@@ -12,6 +14,8 @@ export default function Home() {
       <CategoryGrid />
       <MakeItYours />
       <HowCustomizationWorks />
+      <ForBusinesses />
+      <FinalCTA />
     </main>
   );
 }
