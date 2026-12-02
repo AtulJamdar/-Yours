@@ -1,23 +1,15 @@
 @import "tailwindcss";
 
-:root {
-  --maroon-dark: #2A0A12;  /* Hero, Footer ka background */
-  --maroon: #3B0E18;       /* Card ka background */
-  --cream: #F2EBDD;        /* Light section ka background */
-  --cream-light: #FAF6EE;  /* Card ka light background */
-  --gold: #C9A87C;         /* Button, Line, Chhoti Heading */
-  --gold-dark: #B08D5E;    /* Button pe mouse le jane par */
-  --text-dark: #2A0A12;
-  --text-light: #F2EBDD;
-}
-
+/* Design tokens — rangon ka EK hi source of truth.
+   Tailwind isse classes banata hai (bg-cream, text-gold...) aur
+   CSS variables bhi (var(--color-cream)) jo plain CSS me use ho sakte hain. */
 @theme {
-  --color-maroon-dark: #2A0A12;
-  --color-maroon: #3B0E18;
-  --color-cream: #F2EBDD;
-  --color-cream-light: #FAF6EE;
-  --color-gold: #C9A87C;
-  --color-gold-dark: #B08D5E;
+  --color-maroon-dark: #2A0A12;  /* Hero, Footer ka background + main text */
+  --color-maroon: #3B0E18;       /* Card ka background */
+  --color-cream: #F2EBDD;        /* Light section ka background + light text */
+  --color-cream-light: #FAF6EE;  /* Card ka light background */
+  --color-gold: #C9A87C;         /* Button, Line, Chhoti Heading */
+  --color-gold-dark: #B08D5E;    /* Button pe mouse le jane par */
 
   /* Fonts lib/fonts.ts se aate hain */
   --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
@@ -29,8 +21,8 @@ html {
 }
 
 body {
-  background-color: var(--cream);
-  color: var(--text-dark);
+  background-color: var(--color-cream);
+  color: var(--color-maroon-dark);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
