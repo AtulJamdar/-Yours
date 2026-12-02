@@ -1,6 +1,5 @@
-// app/page.tsx — poora homepage, upar se neeche ke order me
-import AnnouncementBar from "@/components/AnnouncementBar";
-import Navbar from "@/components/Navbar";
+// app/page.tsx — homepage ke sections, upar se neeche ke order me
+// (AnnouncementBar, Navbar aur Footer ab app/layout.tsx me hain)
 import Hero from "@/components/Hero";
 import CategoryTiles from "@/components/CategoryTiles";
 import HowItWorks from "@/components/HowItWorks";
@@ -11,26 +10,20 @@ import EventsFeature from "@/components/EventsFeature";
 import Testimonials from "@/components/Testimonials";
 import Journal from "@/components/Journal";
 import Newsletter from "@/components/Newsletter";
-import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <>
-      <AnnouncementBar />
-      <Navbar />
-      <main>
-        <Hero />
-        <CategoryTiles />
-        <HowItWorks />
-        <SplitFeature />
-        <UspStrip />
-        <ProductCarousel />
-        <EventsFeature />
-        <Testimonials />
-        <Journal />
-        <Newsletter />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <Hero />
+      <CategoryTiles />
+      <HowItWorks />
+      <SplitFeature />
+      <UspStrip />
+      <ProductCarousel />
+      <EventsFeature />
+      <Testimonials />
+      <Journal />
+      <Newsletter />
+    </main>
   );
 }

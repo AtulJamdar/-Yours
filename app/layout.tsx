@@ -1,6 +1,9 @@
 // app/layout.tsx
 import type { Metadata } from "next";
 import { bodyFont, displayFont } from "@/lib/fonts";
+import AnnouncementBar from "@/components/AnnouncementBar";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,7 +18,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
-      <body>{children}</body>
+      <body>
+        {/* Har page pe dikhne wale hisse: upar strip + navbar, neeche footer */}
+        <AnnouncementBar />
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
