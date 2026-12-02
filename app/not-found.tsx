@@ -1,9 +1,6 @@
 // app/not-found.tsx — galat URL pe ye page dikhta hai (404).
 // Layout (AnnouncementBar, Navbar, Footer) apne aap iske upar-neeche aa jaata hai.
-import Link from "next/link";
-
-// Button ki styling Hero.tsx ke Cta jaisi hi hai
-const btn = "inline-block px-7 py-3.5 text-xs font-medium tracking-[0.2em] uppercase transition-colors";
+import Button from "@/components/Button";
 
 export default function NotFound() {
   return (
@@ -14,13 +11,13 @@ export default function NotFound() {
         The page you&apos;re looking for doesn&apos;t exist or may have moved.
       </p>
       <div className="mt-9 flex flex-wrap justify-center gap-4">
-        <Link href="/" className={`${btn} bg-maroon-dark text-cream hover:bg-maroon`}>
+        <Button href="/" variant="primary">
           Go to Homepage
-        </Link>
+        </Button>
         {/* TODO: shop page banne ke baad "/shop" karo */}
-        <Link href="/#shop" className={`${btn} bg-gold text-maroon-dark hover:bg-gold-dark`}>
+        <Button href="/#shop" variant="secondary">
           Explore Shop
-        </Link>
+        </Button>
       </div>
     </main>
   );

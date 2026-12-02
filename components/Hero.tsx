@@ -1,19 +1,7 @@
 // components/Hero.tsx
 // Do banners ek ke neeche ek: pehla dark (text left, photo right), doosra light (photo left, text right).
 import ProductArt from "./ProductArt";
-
-function Cta({ href, children, variant = "gold" }: { href: string; children: React.ReactNode; variant?: "gold" | "outline" | "dark" }) {
-  const cls = {
-    gold: "bg-gold text-maroon-dark hover:bg-gold-dark",
-    outline: "border border-cream/40 hover:border-gold hover:text-gold",
-    dark: "bg-maroon-dark text-cream hover:bg-maroon",
-  }[variant];
-  return (
-    <a href={href} className={`inline-block px-7 py-3.5 text-xs font-medium tracking-[0.2em] uppercase transition-colors ${cls}`}>
-      {children}
-    </a>
-  );
-}
+import Button from "./Button";
 
 export default function Hero() {
   return (
@@ -33,8 +21,8 @@ export default function Hero() {
               with the initials, names and dates that matter to you.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <Cta href="#shop">Shop the collection</Cta>
-              <Cta href="#bespoke" variant="outline">Start a bespoke order</Cta>
+              <Button href="#shop" variant="secondary">Shop the collection</Button>
+              <Button href="#bespoke" variant="outline">Start a bespoke order</Button>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream/65">
               <span>★ 100+ Happy Clients</span>
@@ -66,7 +54,7 @@ export default function Hero() {
               they&apos;ll hold on to long after it&apos;s outgrown.
             </p>
             <div className="mt-8">
-              <Cta href="#babykit" variant="dark">Personalise a kit</Cta>
+              <Button href="#babykit" variant="primary">Personalise a kit</Button>
             </div>
           </div>
         </div>
