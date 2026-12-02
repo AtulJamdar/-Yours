@@ -10,8 +10,8 @@ export default function Footer() {
         <div>
           <h3 className="eyebrow mb-5 text-gold">About</h3>
           <p className="max-w-xs leading-relaxed text-cream/70">
-            &amp;Yours is a personalised embroidery studio making caps, pouches, handkerchiefs,
-            t-shirts and baby kits — and stitching live at events.
+            &amp;Yours - Made personal. Made yours. Embroidery and personalized products -
+            uniforms, t-shirts, caps, pouches, baby kits, golf bags and more.
           </p>
           <div className="mt-6 flex gap-4">
             {socials.map((s) => (
@@ -41,9 +41,8 @@ export default function Footer() {
           <p className="font-serif text-5xl">&amp;<span className="text-gold italic">Yours</span></p>
           <p className="mt-3 text-sm text-cream/70">{brand.tagline}</p>
           <address className="mt-5 space-y-1 text-sm not-italic text-cream/75">
-            <p>{brand.email}</p>
-            <p>{brand.phone}</p>
-            <p>{brand.city}</p>
+            {/* TODO: asli contact details lib/site.ts (brand) me aane par yahan dikhao */}
+            <p>Contact details to be added</p>
           </address>
         </div>
       </div>

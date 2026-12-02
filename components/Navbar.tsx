@@ -1,14 +1,14 @@
 "use client";
 // components/Navbar.tsx
-// Teen line: (1) social icons + utility icons, (2) beech me logo, (3) menu with dropdowns.
+// Teen line: (1) social icons + utility icons, (2) beech me logo, (3) main menu (lib/site.ts → navLinks).
 // Mobile pe hamburger se side drawer khulta hai.
 import { useEffect, useState } from "react";
-import { navMenu, socials } from "@/lib/site";
-import { BagIcon, ChevronDown, CloseIcon, MenuIcon, SearchIcon, SocialIcon, UserIcon } from "./Icons";
+import Link from "next/link";
+import { navLinks, socials } from "@/lib/site";
+import { BagIcon, CloseIcon, MenuIcon, SearchIcon, SocialIcon, UserIcon } from "./Icons";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -51,12 +51,12 @@ export default function Navbar() {
           </ul>
         </div>
 
-        <a
-          href="#top"
+        <Link
+          href="/"
           className={`font-serif tracking-wide transition-all duration-300 ${scrolled ? "py-3 text-3xl" : "py-5 text-4xl md:py-7 md:text-5xl"}`}
         >
           &amp;<span className="text-gold italic">Yours</span>
-        </a>
+        </Link>
 
         <div className="flex items-center justify-end gap-4">
           <a href="#" aria-label="Search" className="hidden hover:text-gold sm:block"><SearchIcon /></a>
@@ -71,25 +71,11 @@ export default function Navbar() {
       {/* Row 3: desktop menu */}
       <nav aria-label="Main" className="hidden border-t border-cream/10 md:block">
         <ul className="mx-auto flex max-w-7xl items-center justify-center gap-10 px-6 text-[0.78rem] tracking-[0.16em] uppercase">
-          {navMenu.map((item) => (
-            <li key={item.label} className="group relative">
-              <a href={item.href} className="flex items-center gap-1.5 py-3.5 transition-colors hover:text-gold group-focus-within:text-gold">
+          {navLinks.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="block py-3.5 transition-colors hover:text-gold focus-visible:text-gold">
                 {item.label}
-                {item.children && <ChevronDown className="size-3 transition-transform group-hover:rotate-180" />}
-              </a>
-              {item.children && (
-                <div className="invisible absolute top-full left-1/2 min-w-52 -translate-x-1/2 translate-y-1 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <ul className="border-t-2 border-gold bg-cream-light py-3 text-maroon-dark shadow-xl">
-                    {item.children.map((c) => (
-                      <li key={c.label}>
-                        <a href={c.href} className="block px-5 py-2 text-[0.72rem] tracking-[0.14em] hover:bg-cream hover:text-gold-dark">
-                          {c.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              </Link>
             </li>
           ))}
         </ul>
@@ -110,34 +96,11 @@ export default function Navbar() {
             <button type="button" aria-label="Close menu" onClick={() => setOpen(false)}><CloseIcon /></button>
           </div>
           <ul className="flex-1 overflow-y-auto px-5 py-2 text-sm tracking-[0.14em] uppercase">
-            {navMenu.map((item) => (
-              <li key={item.label} className="border-b border-cream/10">
-                {item.children ? (
-                  <>
-                    <button
-                      type="button"
-                      className="flex w-full items-center justify-between py-4 uppercase"
-                      aria-expanded={expanded === item.label}
-                      onClick={() => setExpanded(expanded === item.label ? null : item.label)}
-                    >
-                      {item.label}
-                      <ChevronDown className={`size-3.5 transition-transform ${expanded === item.label ? "rotate-180" : ""}`} />
-                    </button>
-                    <div className={`grid overflow-hidden transition-all ${expanded === item.label ? "grid-rows-[1fr] pb-3" : "grid-rows-[0fr]"}`}>
-                      <ul className="min-h-0">
-                        {item.children.map((c) => (
-                          <li key={c.label}>
-                            <a href={c.href} onClick={() => setOpen(false)} className="block py-2 pl-3 text-xs text-cream/75 normal-case tracking-normal hover:text-gold">
-                              {c.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </>
-                ) : (
-                  <a href={item.href} onClick={() => setOpen(false)} className="block py-4">{item.label}</a>
-                )}
+            {navLinks.map((item) => (
+              <li key={item.href} className="border-b border-cream/10">
+                <Link href={item.href} onClick={() => setOpen(false)} className="block py-4 hover:text-gold">
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>

@@ -24,18 +24,6 @@ export const MenuIcon = ({ className = "size-6" }: P) => (
 export const CloseIcon = ({ className = "size-6" }: P) => (
   <svg viewBox="0 0 24 24" className={className} {...base}><path d="M6 6l12 12M18 6 6 18" /></svg>
 );
-export const ChevronDown = ({ className = "size-3" }: P) => (
-  <svg viewBox="0 0 24 24" className={className} {...base}><path d="m6 9 6 6 6-6" /></svg>
-);
-export const ArrowLeft = ({ className = "size-5" }: P) => (
-  <svg viewBox="0 0 24 24" className={className} {...base}><path d="M19 12H5m6-6-6 6 6 6" /></svg>
-);
-export const ArrowRight = ({ className = "size-5" }: P) => (
-  <svg viewBox="0 0 24 24" className={className} {...base}><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-);
-export const PlayIcon = ({ className = "size-6" }: P) => (
-  <svg viewBox="0 0 24 24" className={className} {...base}><path d="M8 5v14l11-7L8 5Z" /></svg>
-);
 
 // Social icons — simple outline marks
 export const SocialIcon = ({ name, className = "size-4" }: { name: string } & P) => {
