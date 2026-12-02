@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "【entity-figma¦canonical_name=Figma】": {
+      "type": "http",
+      "url": "http://localhost:3845/mcp"
+    }
+  }
+}

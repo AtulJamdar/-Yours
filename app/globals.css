@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --maroon-dark: #2A0A12;  /* Hero, Footer ka background */
+  --maroon: #3B0E18;       /* Card ka background */
+  --cream: #F2EBDD;        /* Light section ka background */
+  --cream-light: #FAF6EE;  /* Card ka light background */
+  --gold: #C9A87C;         /* Button, Line, Chhoti Heading */
+  --gold-dark: #B08D5E;    /* Button pe mouse le jane par */
+  --text-dark: #2A0A12;
+  --text-light: #F2EBDD;
+}
+
+@theme {
+  --color-maroon-dark: #2A0A12;
+  --color-maroon: #3B0E18;
+  --color-cream: #F2EBDD;
+  --color-cream-light: #FAF6EE;
+  --color-gold: #C9A87C;
+  --color-gold-dark: #B08D5E;
+
+  /* Fonts lib/fonts.ts se aate hain */
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Chhota uppercase label (eyebrow) */
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* Announcement bar ka fade */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in-up { animation: none; }
+}
