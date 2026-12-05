@@ -14,8 +14,7 @@ export default function NotFound() {
         <Button href="/" variant="primary">
           Go to Homepage
         </Button>
-        {/* TODO: shop page banne ke baad "/shop" karo */}
-        <Button href="/#shop" variant="secondary">
+        <Button href="/shop" variant="secondary">
           Explore Shop
         </Button>
       </div>

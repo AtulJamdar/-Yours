@@ -1,6 +1,7 @@
 // components/Footer.tsx — 4 columns + neeche patli bar
 import { brand, footerLinks, socials } from "@/lib/site";
 import { SocialIcon } from "./Icons";
+import Logo from "./Logo";
 import Newsletter from "./Newsletter";
 
 export default function Footer() {
@@ -8,6 +9,9 @@ export default function Footer() {
     <footer id="contact" className="bg-maroon-dark text-cream">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.2fr_0.8fr_1.2fr_1fr]">
         <div>
+          <div className="mb-6">
+            <Logo variant="light" className="h-12" />
+          </div>
           <h3 className="eyebrow mb-5 text-gold">About</h3>
           <p className="max-w-xs leading-relaxed text-cream/70">
             &amp;Yours - Made personal. Made yours. Embroidery and personalized products -
@@ -38,8 +42,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="font-serif text-5xl">&amp;<span className="text-gold italic">Yours</span></p>
-          <p className="mt-3 text-sm text-cream/70">{brand.tagline}</p>
+          <p className="text-sm text-cream/70">{brand.tagline}</p>
           <address className="mt-5 space-y-1 text-sm not-italic text-cream/75">
             {/* TODO: asli contact details lib/site.ts (brand) me aane par yahan dikhao */}
             <p>Contact details to be added</p>

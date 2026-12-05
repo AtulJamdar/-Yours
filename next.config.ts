@@ -7,14 +7,8 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // Tailwind ab postcss.config.mjs (@tailwindcss/postcss) se chalta hai — custom turbopack CSS rule hata diya,
+  // kyunki dev me us loader ka output purana (stale) reh jaata tha.
 };
 
 export default nextConfig;

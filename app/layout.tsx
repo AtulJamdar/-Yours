@@ -6,9 +6,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
+// TODO: favicon — "&" wala favicon logo crop karke app/favicon.ico me replace hoga (abhi purani placeholder file hai).
+// TODO: live domain milne par `metadataBase` add karo, taaki og:image ka poora URL bane.
 export const metadata: Metadata = {
-  title: "&Yours - Custom Embroidery Studio",
-  description: "Personalised embroidery on caps, pouches, handkerchiefs, t-shirts & baby kits — plus live embroidery events.",
+  title: "&Yours - Made personal. Made yours.",
+  description: "Embroidery and personalized products - custom names, logos, fonts and thread colours.",
+  openGraph: {
+    images: ["/logo-cream.jpg"], // public/logo-cream.jpg — sirf social share ke liye
+  },
 };
 
 export default function RootLayout({

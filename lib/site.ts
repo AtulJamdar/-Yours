@@ -1,5 +1,5 @@
 // lib/site.ts
-// Website ka saara content yahan hai — brand, menu, categories, announcements.
+// Website ka saara content yahan hai — brand, menu, categories.
 // Edit this file to change copy; components just read from it.
 
 export const brand = {
@@ -7,13 +7,6 @@ export const brand = {
   tagline: "Made personal. Made yours.",
   // TODO: asli email, phone aur address milne par yahan add karo (fake details mat daalna)
 };
-
-// Sabse upar ki strip ke messages (koi fake offer/discount nahi)
-export const announcements = [
-  "Made personal. Made yours.",
-  "Custom embroidery for every occasion",
-  "Shop ready-made designs or customize your own",
-];
 
 export const socials = [
   { label: "Instagram", href: "#" },
@@ -26,13 +19,12 @@ export const socials = [
 export const navLinks: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
-  { label: "Customize", href: "/customize" },
   { label: "Our Work", href: "/our-work" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
-// &Yours ki 13 categories. `slug` aage URL me kaam aayega (jaise /shop/craft-caps).
+// &Yours ki categories. `slug` aage URL me kaam aayega (jaise /shop/craft-caps).
 // Price, rating ya review yahan jaan-boojh kar nahi hai — asli data aane par add karenge.
 export const categories: { slug: string; name: string; note?: string }[] = [
   { slug: "uniforms-shirts", name: "Uniforms / Shirts" },
@@ -48,16 +40,16 @@ export const categories: { slug: string; name: string; note?: string }[] = [
   { slug: "set", name: "Set", note: "Matching product set" },
   { slug: "denim-fabric", name: "Denim / Fabric" },
   { slug: "golf-bag", name: "Golf Bag" },
+  { slug: "socks", name: "Socks" }, // Our Work/Shop me asli photo hai
 ];
 
 // Footer ke "Info" column ke links — naye routes
 export const footerLinks = [
   { label: "Shop", href: "/shop" },
-  { label: "Customize", href: "/customize" },
   { label: "Our Work", href: "/our-work" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
-// TODO: abhi kahin use nahi ho raha — asli product prices aane par shop page me kaam aayega.
+// Shop card pe price dikhane ke liye (lib/work.ts me price null ho to "Price on enquiry").
 export const formatPrice =(n: number) => `₹${n.toLocaleString("en-IN")}`;

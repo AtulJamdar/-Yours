@@ -47,3 +47,35 @@ body {
   html { scroll-behavior: auto; }
   .animate-fade-in-up { animation: none; }
 }
+
+/* Shared text sizes — har page pe same (Tailwind utilities inhe override kar sakti hain, isliye @layer components).
+   Size yahin badlo, pages me text-xs/text-sm mat lagao. */
+@layer components {
+  /* Chhota helper/note text: "Swatches are approximate…", "Preview photo is same…" */
+  .helper-text {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: color-mix(in oklab, var(--color-maroon-dark) 60%, transparent);
+  }
+  /* Form labels: "Product Colour", "Quantity", "Name or text" */
+  .form-label {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--color-maroon-dark) 70%, transparent);
+  }
+  /* "Price on enquiry" (Shop card, Product page, You May Also Like) */
+  .price-text {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    color: color-mix(in oklab, var(--color-maroon-dark) 60%, transparent);
+  }
+  /* "← Back to Product" / "← Back to Shop" type text links */
+  .back-link {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: 500;
+    color: var(--color-maroon-dark);
+  }
+}
