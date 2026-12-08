@@ -4,7 +4,7 @@ import { brand } from "@/lib/site";
 
 export default function AnnouncementBar() {
   return (
-    <div className="sticky top-0 z-50 flex h-8 items-center justify-center bg-maroon-dark px-4 text-center text-[0.72rem] tracking-[0.18em] text-white uppercase">
+    <div className="sticky top-0 z-50 flex h-8.5 items-center justify-center bg-maroon-dark px-4 text-center text-[0.72rem] tracking-[0.18em] text-white uppercase">
       {brand.tagline}
     </div>
   );

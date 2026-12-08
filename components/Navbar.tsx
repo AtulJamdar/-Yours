@@ -31,7 +31,7 @@ export default function Navbar() {
 
       {/* 2) Nav row — sticky, AnnouncementBar ke neeche. h-16 (64px), koi shadow nahi — sirf neeche border. */}
       <header className="sticky top-8 z-40  bg-cream text-maroon-dark shadow-none">
-        <div className="mx-auto grid h-72px max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6">
+        <div className="mx-auto grid h-81px max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button type="button" className="-ml-1 p-1 md:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
               <MenuIcon className="size-7" />
